@@ -57,7 +57,8 @@ body{margin:0;background:var(--paper);color:var(--ink);font:400 15px/1.7 var(--f
 p,ul,dl,dd,dt,h1,h2,h3{margin:0}
 h2{font:600 16px/1.4 var(--f-ui)}
 h3{font:600 14px/1.4 var(--f-ui);margin-bottom:8px}
-.app{max-width:1120px;margin-inline:auto}
+/* If anything is wider than the screen, iOS zooms the whole page out and the left edge gets cut off, so overflow is clipped here. */
+.app{max-width:1120px;margin-inline:auto;overflow-x:clip}
 .mast{display:flex;align-items:center;justify-content:space-between;gap:12px;padding-bottom:12px}
 .brand{font:700 30px/1.2 var(--f-display)}
 .lbl{font-size:13px;color:var(--mute)}
@@ -96,12 +97,14 @@ h3{font:600 14px/1.4 var(--f-ui);margin-bottom:8px}
 .seg button[aria-pressed="true"]{background:var(--accent);color:var(--accent-ink)}
 .seg.small button{min-height:34px;padding:6px 10px;font-size:13px}
 .grid2{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:12px}
-@media (max-width:420px){.grid2{grid-template-columns:minmax(0,1fr)}}
+/* Phones get one column; side-by-side fields are what iOS pushed past the screen edge. */
+@media (max-width:600px){.grid2{grid-template-columns:minmax(0,1fr)}}
 .field{margin-top:12px;min-width:0}
 label{display:block;font-size:13px;color:var(--ink-2);margin-bottom:4px}
-input,select{font:400 15px var(--f-ui);color:var(--ink);background:var(--surface);border:1px solid var(--rule);border-radius:8px;width:100%;min-height:44px;padding:9px 12px;min-width:0}
-/* iOS Safari sizes native date fields to their content and pushes them past the card edge; this keeps them inside their cell. */
-input[type="date"]{direction:ltr;-webkit-appearance:none;appearance:none;display:block;width:100%;max-width:100%;min-width:0;text-align:start;font-variant-numeric:tabular-nums}
+/* 16px: iOS Safari zooms the whole page when a field under 16px is focused. */
+input,select{font:400 16px var(--f-ui);color:var(--ink);background:var(--surface);border:1px solid var(--rule);border-radius:8px;width:100%;min-height:44px;padding:9px 12px;min-width:0}
+/* iOS Safari sizes native date fields to their content and pushes them past the card edge. Clipping their overflow keeps the page from widening, which otherwise makes iOS switch to a wider layout and cut off the left edge. */
+input[type="date"]{direction:ltr;-webkit-appearance:none;appearance:none;display:block;width:100%;max-width:100%;min-width:0;overflow:hidden;text-align:start;font-variant-numeric:tabular-nums}
 .suffix-wrap{position:relative}
 .suffix-wrap input{padding-inline-end:58px}
 .suffix{position:absolute;inset-inline-end:12px;top:50%;transform:translateY(-50%);font-size:13px;color:var(--mute);pointer-events:none}
